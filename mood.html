@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mood Tracker | Overthinking Helper</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0,255,255,.25), transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(80,140,255,.30), transparent 28%),
+        radial-gradient(circle at 50% 75%, rgba(0,255,220,.15), transparent 30%),
+        linear-gradient(135deg,#00121f,#003b52,#061c45,#020817);
+}
+
+
+/* =========================
+   GALAXY
+========================= */
+
+.galaxy{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    overflow:hidden;
+}
+
+.nebula{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+}
+
+.one{
+    width:400px;
+    height:400px;
+    background:#00eaff;
+    top:-120px;
+    left:-100px;
+}
+
+.two{
+    width:500px;
+    height:500px;
+    background:#315cff;
+    right:-180px;
+    top:25%;
+}
+
+.three{
+    width:450px;
+    height:450px;
+    background:#00ffd5;
+    bottom:-180px;
+    left:30%;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 12px white;
+    animation:twinkle 3s infinite alternate;
+}
+
+.star:nth-child(1){top:10%;left:8%;}
+.star:nth-child(2){top:20%;left:28%;animation-delay:1s;}
+.star:nth-child(3){top:8%;left:55%;animation-delay:2s;}
+.star:nth-child(4){top:30%;left:80%;animation-delay:.5s;}
+.star:nth-child(5){top:50%;left:12%;animation-delay:1.5s;}
+.star:nth-child(6){top:65%;left:40%;animation-delay:2s;}
+.star:nth-child(7){top:75%;left:85%;animation-delay:1s;}
+.star:nth-child(8){top:88%;left:25%;animation-delay:2.5s;}
+.star:nth-child(9){top:42%;left:92%;}
+.star:nth-child(10){top:15%;left:92%;animation-delay:1.5s;}
+.star:nth-child(11){top:80%;left:60%;animation-delay:2s;}
+.star:nth-child(12){top:35%;left:45%;}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+        transform:scale(.6);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.7);
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    padding:18px 6%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,15,30,.7);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.15);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 30px #00eaff;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#7fffff;
+
+    text-shadow:
+        0 0 12px #00eaff;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    text-align:center;
+    padding:75px 20px 35px;
+}
+
+.hero-icon{
+    font-size:65px;
+    margin-bottom:18px;
+
+    filter:
+        drop-shadow(0 0 20px #00eaff);
+}
+
+.hero h1{
+    font-size:
+        clamp(42px,7vw,75px);
+
+    margin-bottom:18px;
+
+    text-shadow:
+        0 0 20px rgba(0,240,255,.8),
+        0 0 50px rgba(0,150,255,.5);
+}
+
+.hero h1 span{
+    color:#8fffff;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+
+    color:#cceff4;
+
+    font-size:18px;
+    line-height:1.7;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:90%;
+    max-width:1050px;
+
+    margin:20px auto 80px;
+}
+
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.card{
+    padding:35px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.15),
+            rgba(255,255,255,.04)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.22);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.3);
+
+    text-align:center;
+}
+
+.card h2{
+    font-size:30px;
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 15px rgba(0,240,255,.5);
+}
+
+.description{
+    color:#bfecef;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+
+/* =========================
+   DATE
+========================= */
+
+.date-box{
+    margin-bottom:25px;
+}
+
+.date-box label{
+    display:block;
+    margin-bottom:10px;
+
+    color:#8fffff;
+    font-weight:bold;
+}
+
+.date-box input{
+    padding:12px 18px;
+
+    border-radius:20px;
+
+    border:
+        1px solid rgba(255,255,255,.25);
+
+    background:
+        rgba(0,10,25,.6);
+
+    color:white;
+
+    outline:none;
+}
+
+
+/* =========================
+   MOOD DISPLAY
+========================= */
+
+.mood-display{
+    width:210px;
+    height:210px;
+
+    margin:25px auto;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.95),
+            rgba(118,255,255,.45),
+            rgba(0,180,255,.18)
+        );
+
+    border:
+        3px solid rgba(255,255,255,.7);
+
+    box-shadow:
+        0 0 35px #00eaff,
+        0 0 90px rgba(0,234,255,.5);
+
+    animation:
+        moodPulse 4s ease-in-out infinite;
+}
+
+@keyframes moodPulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.06);
+    }
+}
+
+.selected-emoji{
+    font-size:75px;
+    filter:drop-shadow(0 0 15px white);
+}
+
+.selected-name{
+    margin-top:8px;
+    color:#00354a;
+    font-size:20px;
+    font-weight:bold;
+}
+
+
+/* =========================
+   MOOD BUTTONS
+========================= */
+
+.mood-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(7,1fr);
+
+    gap:12px;
+
+    margin:30px 0;
+}
+
+.mood-button{
+
+    border:
+        1px solid rgba(255,255,255,.18);
+
+    border-radius:20px;
+
+    padding:15px 8px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+        rgba(255,255,255,.07);
+
+    transition:.3s;
+}
+
+.mood-button:hover{
+
+    transform:
+        translateY(-6px)
+        scale(1.03);
+
+    border-color:#7fffff;
+
+    box-shadow:
+        0 0 20px rgba(0,240,255,.2);
+}
+
+.mood-button.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.3),
+            rgba(0,234,255,.2)
+        );
+
+    border-color:#8fffff;
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.35);
+}
+
+.mood-button .emoji{
+
+    display:block;
+
+    font-size:35px;
+
+    margin-bottom:7px;
+}
+
+.mood-button span{
+
+    font-size:12px;
+
+    color:#d8f5f7;
+}
+
+
+/* =========================
+   INTENSITY
+========================= */
+
+.intensity{
+    margin:30px auto;
+
+    max-width:650px;
+}
+
+.intensity h3{
+    color:#8fffff;
+    margin-bottom:15px;
+}
+
+.intensity input{
+    width:100%;
+    accent-color:#00eaff;
+    cursor:pointer;
+}
+
+.intensity-value{
+
+    margin-top:10px;
+
+    font-size:18px;
+
+    color:#ffffff;
+
+    font-weight:bold;
+}
+
+
+/* =========================
+   EMOTIONS
+========================= */
+
+.emotions{
+
+    margin-top:30px;
+}
+
+.emotions h3{
+
+    color:#8fffff;
+
+    margin-bottom:15px;
+}
+
+.emotion-grid{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+}
+
+.emotion{
+
+    padding:11px 17px;
+
+    border-radius:25px;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:
+        rgba(255,255,255,.07);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.emotion:hover{
+
+    border-color:#7fffff;
+}
+
+.emotion.selected{
+
+    background:
+        rgba(0,234,255,.25);
+
+    border-color:#8fffff;
+
+    box-shadow:
+        0 0 15px rgba(0,234,255,.25);
+}
+
+
+/* =========================
+   NOTE
+========================= */
+
+.note{
+
+    margin-top:30px;
+}
+
+.note h3{
+
+    color:#8fffff;
+
+    margin-bottom:15px;
+}
+
+.note textarea{
+
+    width:100%;
+
+    min-height:120px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    resize:vertical;
+
+    outline:none;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:
+        rgba(0,10,25,.5);
+
+    color:white;
+
+    font-size:16px;
+}
+
+.note textarea:focus{
+
+    border-color:#7fffff;
+
+    box-shadow:
+        0 0 20px rgba(0,240,255,.15);
+}
+
+.note textarea::placeholder{
+
+    color:#8dbbc2;
+}
+
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.save-button{
+
+    margin-top:25px;
+
+    border:none;
+
+    border-radius:40px;
+
+    padding:15px 35px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    color:#00354a;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #76ffff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.45);
+
+    transition:.3s;
+}
+
+.save-button:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+}
+
+
+/* =========================
+   SLEEP TRACKER
+========================= */
+
+.sleep{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        rgba(0,20,40,.4);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    text-align:center;
+}
+
+.sleep h2{
+
+    color:#8fffff;
+
+    margin-bottom:15px;
+}
+
+.sleep p{
+
+    color:#cceff4;
+
+    margin-bottom:20px;
+}
+
+.sleep-input{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.sleep-input input{
+
+    width:150px;
+
+    padding:13px;
+
+    border-radius:20px;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:
+        rgba(0,10,25,.6);
+
+    color:white;
+
+    outline:none;
+
+    text-align:center;
+}
+
+.sleep button{
+
+    border:none;
+
+    border-radius:25px;
+
+    padding:13px 22px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    color:#00354a;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #76ffff
+        );
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.statistics{
+
+    margin-top:45px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+}
+
+.stat{
+
+    padding:25px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+}
+
+.stat:hover{
+
+    transform:translateY(-5px);
+
+    border-color:#7fffff;
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.15);
+}
+
+.stat-icon{
+
+    font-size:40px;
+
+    margin-bottom:10px;
+}
+
+.stat-number{
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    color:#8fffff;
+}
+
+.stat-label{
+
+    color:#cceff4;
+
+    margin-top:7px;
+
+    font-size:14px;
+}
+
+
+/* =========================
+   HISTORY
+========================= */
+
+.history{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        rgba(0,20,40,.4);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+}
+
+.history h2{
+
+    color:#8fffff;
+
+    text-align:center;
+
+    margin-bottom:20px;
+}
+
+.history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+.history-item{
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.history-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.history-emoji{
+
+    font-size:42px;
+}
+
+.history-date{
+
+    color:#8fffff;
+
+    font-weight:bold;
+
+    margin-bottom:5px;
+}
+
+.history-info{
+
+    color:#cceff4;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+.delete-button{
+
+    border:none;
+
+    border-radius:20px;
+
+    padding:9px 14px;
+
+    cursor:pointer;
+
+    background:
+        rgba(255,80,100,.15);
+
+    color:#ffbfc8;
+
+    border:
+        1px solid rgba(255,100,120,.3);
+}
+
+.no-history{
+
+    text-align:center;
+
+    color:#9ccbd1;
+
+    padding:20px;
+}
+
+
+/* =========================
+   TIPS
+========================= */
+
+.tips{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        rgba(0,20,40,.4);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+}
+
+.tips h2{
+
+    color:#8fffff;
+
+    margin-bottom:18px;
+}
+
+.tips ul{
+
+    text-align:left;
+
+    max-width:700px;
+
+    margin:auto;
+}
+
+.tips li{
+
+    margin:12px 0;
+
+    color:#d8f5f7;
+
+    line-height:1.6;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+        rgba(0,8,20,.75);
+
+    border-top:
+        1px solid rgba(255,255,255,.12);
+}
+
+footer h3{
+
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 15px #00eaff;
+}
+
+footer p{
+
+    color:#a9dfe5;
+
+    font-size:14px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    nav{
+
+        justify-content:center;
+
+        gap:10px;
+    }
+
+    .hero{
+
+        padding-top:55px;
+    }
+
+    .hero p{
+
+        font-size:16px;
+    }
+
+    .card{
+
+        padding:22px;
+    }
+
+    .mood-grid{
+
+        grid-template-columns:
+            repeat(4,1fr);
+    }
+
+    .statistics{
+
+        grid-template-columns:1fr;
+    }
+
+    .history-item{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .mood-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .mood-display{
+
+        width:180px;
+        height:180px;
+    }
+
+    .selected-emoji{
+
+        font-size:60px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     GALAXY
+========================= -->
+
+<div class="galaxy">
+
+    <div class="nebula one"></div>
+
+    <div class="nebula two"></div>
+
+    <div class="nebula three"></div>
+
+</div>
+
+
+<!-- =========================
+     STARS
+========================= -->
+
+<div class="stars">
+
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+
+    <div class="logo">
+        🧠 Overthinking Helper
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            🏠 Home
+        </a>
+
+        <a href="journal.html">
+            📝 Journal
+        </a>
+
+        <a href="breathing.html">
+            🫁 Breathing
+        </a>
+
+        <a href="mindfulness.html">
+            🧘 Mindfulness
+        </a>
+
+        <a href="mood.html">
+            😊 Mood
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-icon">
+        😊
+    </div>
+
+    <h1>
+        Mood <span>Tracker</span>
+    </h1>
+
+    <p>
+        Understand your emotions, track your daily mood,
+        and discover patterns in how you feel.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     MAIN MOOD TRACKER
+========================= -->
+
+<div class="container">
+
+
+<div class="card">
+
+    <h2>
+        🌌 How Are You Feeling Today?
+    </h2>
+
+    <p class="description">
+        Choose the mood that best describes how you feel.
+        Your mood is private and stored on this device.
+    </p>
+
+
+    <!-- DATE -->
+
+    <div class="date-box">
+
+        <label>
+            📅 Select Date
+        </label>
+
+        <input
+            type="date"
+            id="moodDate"
+        >
+
+    </div>
+
+
+    <!-- MOOD DISPLAY -->
+
+    <div class="mood-display">
+
+        <div>
+
+            <div
+                class="selected-emoji"
+                id="selectedEmoji"
+            >
+                😊
+            </div>
+
+            <div
+                class="selected-name"
+                id="selectedName"
+            >
+                Happy
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOODS -->
+
+    <div class="mood-grid">
+
+
+        <button
+            class="mood-button active"
+            onclick="selectMood('😊','Happy',1,this)"
+        >
+
+            <span class="emoji">
+                😊
+            </span>
+
+            <span>
+                Happy
+            </span>
+
+        </button>
+
+
+        <button
+            class="mood-button"
+            onclick="selectMood('😌','Calm',2,this)"
+        >
+
+            <span class="emoji">
+                😌
+            </span>
+
+            <span>
+                Calm
+            </span>
+
+        </button>
+
+
+        <button
+            class="mood-button"
+            onclick="selectMood('🙂','Okay',3,this)"
+        >
+
+            <span class="emoji">
+                🙂
+            </span>
+
+            <span>
+                Okay
+            </span>
+
+        </button>
+
+
+        <button
+            class="mood-button"
+            onclick="selectMood('😔','Sad',4,this)"
+        >
+
+            <span class="emoji">
+                😔
+            </span>
+
+            <span>
+                Sad
+            </span>
+
+        </button>
+
+
+        <button
+            class="mood-button"
+            onclick="selectMood('😰','Worried',5,this)"
+        >
+
+            <span class="emoji">
+                😰
+            </span>
+
+            <span>
+                Worried
+            </span>
+
+        </button>
+
+
+        <button
+            class="mood-button"
+            onclick="selectMood('😡','Angry',6,this)"
+        >
+
+            <span class="emoji">
+                😡
+            </span>
+
+            <span>
+                Angry
+            </span>
+
+        </button>
+
+
+        <button
+            class="mood-button"
+            onclick="selectMood('😴','Tired',7,this)"
+        >
+
+            <span class="emoji">
+                😴
+            </span>
+
+            <span>
+                Tired
+            </span>
+
+        </button>
+
+
+    </div>
+
+
+    <!-- INTENSITY -->
+
+    <div class="intensity">
+
+        <h3>
+            💫 Mood Intensity
+        </h3>
+
+        <input
+            type="range"
+            id="intensity"
+            min="1"
+            max="10"
+            value="5"
+            oninput="updateIntensity()"
+        >
+
+        <div class="intensity-value">
+
+            <span id="intensityValue">
+                5
+            </span>
+            / 10
+
+        </div>
+
+    </div>
+
+
+    <!-- EMOTIONS -->
+
+    <div class="emotions">
+
+        <h3>
+            💭 What Emotions Are You Feeling?
+        </h3>
+
+        <div class="emotion-grid">
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                ❤️ Loved
+            </button>
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                🌟 Excited
+            </button>
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                🌿 Peaceful
+            </button>
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                🧠 Stressed
+            </button>
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                💭 Confused
+            </button>
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                😟 Anxious
+            </button>
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                💪 Motivated
+            </button>
+
+            <button
+                class="emotion"
+                onclick="toggleEmotion(this)"
+            >
+                🥱 Exhausted
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTE -->
+
+    <div class="note">
+
+        <h3>
+            📝 Add a Note
+        </h3>
+
+        <textarea
+            id="moodNote"
+            placeholder="Write a little about how you feel today..."
+        ></textarea>
+
+    </div>
+
+
+    <!-- SAVE -->
+
+    <button
+        class="save-button"
+        onclick="saveMood()"
+    >
+        💾 Save Today's Mood
+    </button>
+
+</div>
+
+
+<!-- =========================
+     SLEEP TRACKER
+========================= -->
+
+<div class="sleep">
+
+    <h2>
+        🌙 Sleep Tracker
+    </h2>
+
+    <p>
+        Record how many hours you slept last night.
+    </p>
+
+    <div class="sleep-input">
+
+        <input
+            type="number"
+            id="sleepHours"
+            min="0"
+            max="24"
+            step="0.5"
+            placeholder="Hours"
+        >
+
+        <button onclick="saveSleep()">
+            💾 Save Sleep
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     STATISTICS
+========================= -->
+
+<div class="statistics">
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            😊
+        </div>
+
+        <div
+            class="stat-number"
+            id="totalMoods"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Moods Tracked
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            🌟
+        </div>
+
+        <div
+            class="stat-number"
+            id="averageMood"
+        >
+            -
+        </div>
+
+        <div class="stat-label">
+            Average Intensity
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            🌙
+        </div>
+
+        <div
+            class="stat-number"
+            id="sleepDisplay"
+        >
+            -
+        </div>
+
+        <div class="stat-label">
+            Last Sleep Hours
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     HISTORY
+========================= -->
+
+<div class="history">
+
+    <h2>
+        📊 Mood History
+    </h2>
+
+    <div
+        class="history-list"
+        id="historyList"
+    >
+    </div>
+
+</div>
+
+
+<!-- =========================
+     TIPS
+========================= -->
+
+<div class="tips">
+
+    <h2>
+        ✨ Mood Tracking Tips
+    </h2>
+
+    <ul>
+
+        <li>
+            😊 Record your mood honestly without judging yourself.
+        </li>
+
+        <li>
+            📅 Try to track your mood every day.
+        </li>
+
+        <li>
+            💭 Add a short note to understand why you feel that way.
+        </li>
+
+        <li>
+            🌙 Keep track of your sleep because rest can affect your mood.
+        </li>
+
+        <li>
+            📊 Look at your mood history to notice patterns over time.
+        </li>
+
+    </ul>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>
+        🧠 Overthinking Helper
+    </h3>
+
+    <p>
+        A peaceful digital space for your thoughts,
+        emotions and wellbeing.
+    </p>
+
+    <p style="margin-top:10px;">
+
+        © 2026 Overthinking Helper
+        
+
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   VARIABLES
+========================= */
+
+let selectedMood = {
+    emoji:"😊",
+    name:"Happy",
+    value:1
+};
+
+let selectedEmotions = [];
+
+
+/* =========================
+   DEFAULT DATE
+========================= */
+
+document
+    .getElementById("moodDate")
+    .value =
+    new Date()
+    .toISOString()
+    .split("T")[0];
+
+
+/* =========================
+   SELECT MOOD
+========================= */
+
+function selectMood(
+    emoji,
+    name,
+    value,
+    button
+){
+
+    selectedMood = {
+        emoji:emoji,
+        name:name,
+        value:value
+    };
+
+
+    document
+        .getElementById("selectedEmoji")
+        .textContent =
+        emoji;
+
+
+    document
+        .getElementById("selectedName")
+        .textContent =
+        name;
+
+
+    document
+        .querySelectorAll(".mood-button")
+        .forEach(function(btn){
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+}
+
+
+/* =========================
+   INTENSITY
+========================= */
+
+function updateIntensity(){
+
+    const value =
+        document
+        .getElementById("intensity")
+        .value;
+
+    document
+        .getElementById("intensityValue")
+        .textContent =
+        value;
+
+}
+
+
+/* =========================
+   EMOTION SELECT
+========================= */
+
+function toggleEmotion(button){
+
+    const emotion =
+        button.textContent.trim();
+
+
+    button.classList.toggle("selected");
+
+
+    if(
+        button.classList.contains("selected")
+    ){
+
+        selectedEmotions.push(
+            emotion
+        );
+
+    }
+    else{
+
+        selectedEmotions =
+            selectedEmotions.filter(
+                function(item){
+                    return item !== emotion;
+                }
+            );
+
+    }
+
+}
+
+
+/* =========================
+   SAVE MOOD
+========================= */
+
+function saveMood(){
+
+    const date =
+        document
+        .getElementById("moodDate")
+        .value;
+
+    const intensity =
+        document
+        .getElementById("intensity")
+        .value;
+
+    const note =
+        document
+        .getElementById("moodNote")
+        .value
+        .trim();
+
+
+    if(date === ""){
+
+        alert(
+            "Please select a date."
+        );
+
+        return;
+    }
+
+
+    const entry = {
+
+        date:date,
+
+        emoji:selectedMood.emoji,
+
+        mood:selectedMood.name,
+
+        moodValue:selectedMood.value,
+
+        intensity:intensity,
+
+        emotions:selectedEmotions,
+
+        note:note
+
+    };
+
+
+    let moods =
+        JSON.parse(
+            localStorage.getItem("moodHistory")
+        ) || [];
+
+
+    /* Remove same date */
+
+    moods =
+        moods.filter(
+            function(item){
+
+                return item.date !== date;
+
+            }
+        );
+
+
+    moods.unshift(entry);
+
+
+    localStorage.setItem(
+        "moodHistory",
+        JSON.stringify(moods)
+    );
+
+
+    alert(
+        "💙 Your mood has been saved!"
+    );
+
+
+    displayHistory();
+
+}
+
+
+/* =========================
+   DISPLAY HISTORY
+========================= */
+
+function displayHistory(){
+
+    const list =
+        document
+        .getElementById("historyList");
+
+
+    let moods =
+        JSON.parse(
+            localStorage.getItem("moodHistory")
+        ) || [];
+
+
+    list.innerHTML = "";
+
+
+    if(moods.length === 0){
+
+        list.innerHTML = `
+            <div class="no-history">
+                🌌 No mood entries yet.
+                Start tracking your mood today.
+            </div>
+        `;
+
+        updateStatistics();
+
+        return;
+    }
+
+
+    moods.forEach(
+        function(entry,index){
+
+            const emotions =
+                entry.emotions.length > 0
+                ? entry.emotions.join(", ")
+                : "No emotions selected";
+
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "history-item";
+
+
+            item.innerHTML = `
+
+                <div class="history-left">
+
+                    <div class="history-emoji">
+                        ${entry.emoji}
+                    </div>
+
+                    <div>
+
+                        <div class="history-date">
+                            ${entry.date}
+                        </div>
+
+                        <div class="history-info">
+
+                            Mood:
+                            <strong>
+                                ${entry.mood}
+                            </strong>
+
+                            <br>
+
+                            Intensity:
+                            ${entry.intensity}/10
+
+                            <br>
+
+                            Emotions:
+                            ${emotions}
+
+                            ${
+                                entry.note
+                                ? `<br>Note: ${escapeHTML(entry.note)}`
+                                : ""
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="delete-button"
+                    onclick="deleteMood(${index})"
+                >
+                    🗑️ Delete
+                </button>
+
+            `;
+
+
+            list.appendChild(item);
+
+        }
+    );
+
+
+    updateStatistics();
+
+}
+
+
+/* =========================
+   DELETE MOOD
+========================= */
+
+function deleteMood(index){
+
+    let moods =
+        JSON.parse(
+            localStorage.getItem("moodHistory")
+        ) || [];
+
+
+    moods.splice(
+        index,
+        1
+    );
+
+
+    localStorage.setItem(
+        "moodHistory",
+        JSON.stringify(moods)
+    );
+
+
+    displayHistory();
+
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+function updateStatistics(){
+
+    let moods =
+        JSON.parse(
+            localStorage.getItem("moodHistory")
+        ) || [];
+
+
+    document
+        .getElementById("totalMoods")
+        .textContent =
+        moods.length;
+
+
+    if(moods.length > 0){
+
+        let total = 0;
+
+        moods.forEach(
+            function(entry){
+
+                total +=
+                    Number(entry.intensity);
+
+            }
+        );
+
+
+        const average =
+            total / moods.length;
+
+
+        document
+            .getElementById("averageMood")
+            .textContent =
+            average.toFixed(1);
+
+    }
+    else{
+
+        document
+            .getElementById("averageMood")
+            .textContent =
+            "-";
+
+    }
+
+}
+
+
+/* =========================
+   SAVE SLEEP
+========================= */
+
+function saveSleep(){
+
+    const hours =
+        document
+        .getElementById("sleepHours")
+        .value;
+
+
+    if(hours === ""){
+
+        alert(
+            "Please enter your sleep hours."
+        );
+
+        return;
+    }
+
+
+    localStorage.setItem(
+        "sleepHours",
+        hours
+    );
+
+
+    document
+        .getElementById("sleepDisplay")
+        .textContent =
+        hours + "h";
+
+
+    alert(
+        "🌙 Your sleep record has been saved!"
+    );
+
+}
+
+
+/* =========================
+   LOAD SLEEP
+========================= */
+
+function loadSleep(){
+
+    const savedSleep =
+        localStorage.getItem(
+            "sleepHours"
+        );
+
+
+    if(savedSleep){
+
+        document
+            .getElementById("sleepDisplay")
+            .textContent =
+            savedSleep + "h";
+
+        document
+            .getElementById("sleepHours")
+            .value =
+            savedSleep;
+
+    }
+
+}
+
+
+/* =========================
+   HTML ESCAPE
+========================= */
+
+function escapeHTML(text){
+
+    return text
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================
+   LOAD DATA
+========================= */
+
+displayHistory();
+
+loadSleep();
+
+updateIntensity();
+
+</script>
+
+
+</body>
+</html>

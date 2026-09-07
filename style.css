@@ -1,0 +1,349 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f3f8;
+    color: #333;
+}
+
+/* HEADER */
+
+header {
+    background: #5b3b6b;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #eadcf2,
+        #f8e9ef
+    );
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #4c315b;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+.button,
+button {
+    background: #5b3b6b;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.button {
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover,
+.button:hover {
+    background: #40294d;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.features h2 {
+    color: #4c315b;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.feature-card span {
+    font-size: 40px;
+}
+
+.feature-card h3 {
+    margin: 15px 0;
+    color: #5b3b6b;
+}
+
+.feature-card p {
+    line-height: 1.5;
+}
+
+/* GENERAL PAGE */
+
+.page {
+    min-height: 75vh;
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.page h1 {
+    color: #4c315b;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    margin-bottom: 35px;
+    color: #666;
+}
+
+/* JOURNAL */
+
+.journal-box {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.journal-box label {
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+textarea {
+    width: 100%;
+    height: 220px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    resize: vertical;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+#journalMessage {
+    margin-top: 20px;
+    color: #5b3b6b;
+    font-weight: bold;
+}
+
+/* BREATHING */
+
+.breathing-container {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+#breathingCircle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #d9c1e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto 30px;
+    font-size: 22px;
+    color: #4c315b;
+}
+
+.breathe-animation {
+    animation: breathe 8s infinite;
+}
+
+@keyframes breathe {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.35);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+/* MINDFULNESS */
+
+.mindfulness-card {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.mindfulness-card h2 {
+    color: #5b3b6b;
+    margin-bottom: 20px;
+}
+
+.mindfulness-card p {
+    margin-bottom: 15px;
+}
+
+.mindfulness-card ul {
+    list-style: none;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+/* MOOD */
+
+.mood-container {
+    max-width: 800px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.mood {
+    background: white;
+    color: #333;
+    border: 2px solid #eadcf2;
+    border-radius: 15px;
+    padding: 20px 10px;
+    font-size: 18px;
+}
+
+.mood:hover {
+    background: #eadcf2;
+}
+
+.selected-mood {
+    max-width: 500px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.selected-mood h2 {
+    color: #5b3b6b;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #3d2947;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .feature-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mood-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .mood-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}

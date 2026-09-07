@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thoughts Journal | Overthinking Helper</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0,255,255,.25), transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(80,140,255,.30), transparent 28%),
+        radial-gradient(circle at 50% 75%, rgba(0,255,220,.15), transparent 30%),
+        linear-gradient(135deg,#00121f,#003b52,#061c45,#020817);
+}
+
+
+/* =========================
+   GALAXY
+========================= */
+
+.galaxy{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    overflow:hidden;
+}
+
+.nebula{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+}
+
+.one{
+    width:400px;
+    height:400px;
+    background:#00eaff;
+    top:-120px;
+    left:-100px;
+}
+
+.two{
+    width:500px;
+    height:500px;
+    background:#315cff;
+    right:-180px;
+    top:25%;
+}
+
+.three{
+    width:450px;
+    height:450px;
+    background:#00ffd5;
+    bottom:-180px;
+    left:30%;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+
+    background:white;
+    border-radius:50%;
+
+    box-shadow:0 0 12px white;
+
+    animation:twinkle 3s infinite alternate;
+}
+
+.star:nth-child(1){top:10%;left:8%;}
+.star:nth-child(2){top:20%;left:28%;animation-delay:1s;}
+.star:nth-child(3){top:8%;left:55%;animation-delay:2s;}
+.star:nth-child(4){top:30%;left:80%;animation-delay:.5s;}
+.star:nth-child(5){top:50%;left:12%;animation-delay:1.5s;}
+.star:nth-child(6){top:65%;left:40%;animation-delay:2s;}
+.star:nth-child(7){top:75%;left:85%;animation-delay:1s;}
+.star:nth-child(8){top:88%;left:25%;animation-delay:2.5s;}
+.star:nth-child(9){top:42%;left:92%;}
+.star:nth-child(10){top:15%;left:92%;animation-delay:1.5s;}
+.star:nth-child(11){top:80%;left:60%;animation-delay:2s;}
+.star:nth-child(12){top:35%;left:45%;}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+        transform:scale(.6);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.7);
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    padding:18px 6%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,15,30,.7);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.15);
+}
+
+.logo{
+
+    font-size:22px;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 30px #00eaff;
+}
+
+nav{
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+
+    color:white;
+    text-decoration:none;
+
+    font-size:14px;
+
+    transition:.3s;
+}
+
+nav a:hover{
+
+    color:#7fffff;
+
+    text-shadow:
+        0 0 12px #00eaff;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+.hero{
+
+    text-align:center;
+
+    padding:80px 20px 45px;
+}
+
+.hero-icon{
+
+    font-size:65px;
+
+    margin-bottom:20px;
+
+    filter:
+        drop-shadow(0 0 20px #00eaff);
+}
+
+.hero h1{
+
+    font-size:
+        clamp(42px,7vw,75px);
+
+    margin-bottom:18px;
+
+    text-shadow:
+        0 0 20px rgba(0,240,255,.8),
+        0 0 50px rgba(0,150,255,.5);
+}
+
+.hero h1 span{
+
+    color:#8fffff;
+}
+
+.hero p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:#cceff4;
+
+    font-size:18px;
+
+    line-height:1.7;
+}
+
+
+/* =========================
+   JOURNAL AREA
+========================= */
+
+.journal-container{
+
+    width:90%;
+    max-width:1000px;
+
+    margin:20px auto 80px;
+}
+
+
+/* =========================
+   JOURNAL CARD
+========================= */
+
+.journal-card{
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.15),
+            rgba(255,255,255,.04)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.22);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.3);
+}
+
+
+/* =========================
+   DATE
+========================= */
+
+.date{
+
+    margin-bottom:25px;
+}
+
+.date label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#8fffff;
+
+    font-weight:bold;
+}
+
+.date input{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:rgba(0,0,0,.25);
+
+    color:white;
+
+    font-size:16px;
+}
+
+
+/* =========================
+   FEELINGS
+========================= */
+
+.feeling-title{
+
+    color:#8fffff;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+}
+
+.feelings{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:28px;
+}
+
+.feeling{
+
+    padding:12px 18px;
+
+    border-radius:30px;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:
+        rgba(255,255,255,.07);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:15px;
+}
+
+.feeling:hover{
+
+    transform:translateY(-3px);
+
+    border-color:#7fffff;
+}
+
+.feeling.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #76ffff
+        );
+
+    color:#00354a;
+
+    box-shadow:
+        0 0 20px rgba(0,240,255,.5);
+}
+
+
+/* =========================
+   TEXT AREA
+========================= */
+
+textarea{
+
+    width:100%;
+
+    min-height:260px;
+
+    resize:vertical;
+
+    padding:22px;
+
+    border-radius:20px;
+
+    outline:none;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:
+        rgba(0,10,25,.5);
+
+    color:white;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+    backdrop-filter:blur(10px);
+}
+
+textarea:focus{
+
+    border-color:#7fffff;
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.15);
+}
+
+textarea::placeholder{
+
+    color:#8dbbc2;
+}
+
+
+/* =========================
+   WORD COUNTER
+========================= */
+
+.counter{
+
+    text-align:right;
+
+    margin-top:8px;
+
+    color:#91cbd2;
+
+    font-size:13px;
+}
+
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.save-area{
+
+    text-align:center;
+
+    margin-top:25px;
+}
+
+.save-button{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    font-size:16px;
+
+    color:#00354a;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #76ffff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.5);
+
+    transition:.3s;
+}
+
+.save-button:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.03);
+}
+
+
+/* =========================
+   SAVED ENTRIES
+========================= */
+
+.entries{
+
+    margin-top:45px;
+}
+
+.entries h2{
+
+    margin-bottom:20px;
+
+    font-size:28px;
+
+    text-shadow:
+        0 0 15px rgba(0,240,255,.5);
+}
+
+.entry{
+
+    position:relative;
+
+    padding:25px;
+
+    margin-bottom:18px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+}
+
+.entry-date{
+
+    color:#8fffff;
+
+    font-size:13px;
+
+    margin-bottom:10px;
+}
+
+.entry-feeling{
+
+    font-size:20px;
+
+    margin-bottom:12px;
+}
+
+.entry-text{
+
+    color:#d8f5f7;
+
+    line-height:1.7;
+
+    white-space:pre-wrap;
+}
+
+.delete{
+
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    border:none;
+
+    background:rgba(255,80,100,.15);
+
+    color:#ffb6bf;
+
+    padding:7px 12px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+}
+
+.delete:hover{
+
+    background:rgba(255,80,100,.3);
+}
+
+
+/* =========================
+   EMPTY MESSAGE
+========================= */
+
+.empty{
+
+    text-align:center;
+
+    padding:30px;
+
+    color:#91cbd2;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+        rgba(0,8,20,.75);
+
+    border-top:
+        1px solid rgba(255,255,255,.12);
+}
+
+footer h3{
+
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 15px #00eaff;
+}
+
+footer p{
+
+    color:#a9dfe5;
+
+    font-size:14px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    nav{
+
+        justify-content:center;
+
+        gap:10px;
+    }
+
+    .journal-card{
+
+        padding:22px;
+    }
+
+    .hero{
+
+        padding-top:55px;
+    }
+
+    .hero p{
+
+        font-size:16px;
+    }
+
+    .feelings{
+
+        gap:8px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     GALAXY BACKGROUND
+========================= -->
+
+<div class="galaxy">
+
+    <div class="nebula one"></div>
+
+    <div class="nebula two"></div>
+
+    <div class="nebula three"></div>
+
+</div>
+
+
+<!-- =========================
+     STARS
+========================= -->
+
+<div class="stars">
+
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+
+    <div class="logo">
+        🧠 Overthinking Helper
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            🏠 Home
+        </a>
+
+        <a href="journal.html">
+            📝 Journal
+        </a>
+
+        <a href="breathing.html">
+            🫁 Breathing
+        </a>
+
+        <a href="mindfulness.html">
+            🧘 Mindfulness
+        </a>
+
+        <a href="mood.html">
+            😊 Mood
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     TITLE
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-icon">
+        📝
+    </div>
+
+    <h1>
+        Thoughts <span>Journal</span>
+    </h1>
+
+    <p>
+        Your thoughts don't have to stay inside your head.
+        Write them down, express yourself and give your mind
+        a peaceful place to breathe.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     JOURNAL
+========================= -->
+
+<div class="journal-container">
+
+
+<div class="journal-card">
+
+
+    <!-- DATE -->
+
+    <div class="date">
+
+        <label>
+            📅 Today's Date
+        </label>
+
+        <input
+            type="date"
+            id="journalDate"
+        >
+
+    </div>
+
+
+    <!-- FEELING -->
+
+    <div class="feeling-title">
+
+        😊 How are you feeling?
+
+    </div>
+
+
+    <div class="feelings">
+
+        <button
+            class="feeling"
+            onclick="selectFeeling(this)"
+        >
+            😊 Happy
+        </button>
+
+        <button
+            class="feeling"
+            onclick="selectFeeling(this)"
+        >
+            😌 Calm
+        </button>
+
+        <button
+            class="feeling"
+            onclick="selectFeeling(this)"
+        >
+            😐 Okay
+        </button>
+
+        <button
+            class="feeling"
+            onclick="selectFeeling(this)"
+        >
+            😔 Sad
+        </button>
+
+        <button
+            class="feeling"
+            onclick="selectFeeling(this)"
+        >
+            😰 Worried
+        </button>
+
+        <button
+            class="feeling"
+            onclick="selectFeeling(this)"
+        >
+            😡 Angry
+        </button>
+
+        <button
+            class="feeling"
+            onclick="selectFeeling(this)"
+        >
+            😴 Tired
+        </button>
+
+    </div>
+
+
+    <!-- THOUGHT -->
+
+    <textarea
+        id="thoughtText"
+        placeholder="Write whatever is on your mind...
+
+What are you thinking about?
+What happened today?
+How are you feeling?
+What is making you worried?
+
+There is no right or wrong way to write."
+        oninput="updateCounter()"
+    ></textarea>
+
+
+    <div class="counter">
+
+        <span id="wordCount">
+            0
+        </span>
+        words
+
+    </div>
+
+
+    <!-- SAVE -->
+
+    <div class="save-area">
+
+        <button
+            class="save-button"
+            onclick="saveEntry()"
+        >
+            💾 Save My Thoughts
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     SAVED JOURNAL
+========================= -->
+
+<div class="entries">
+
+    <h2>
+        📖 My Journal
+    </h2>
+
+    <div id="entriesList">
+
+        <div class="empty">
+
+            🌌 Your saved thoughts will appear here.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>
+        🧠 Overthinking Helper
+    </h3>
+
+    <p>
+        A peaceful digital space for your thoughts,
+        emotions and wellbeing.
+    </p>
+
+    <p style="margin-top:10px;">
+
+        © 2026 Overthinking Helper
+    
+
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   DEFAULT DATE
+========================= */
+
+const dateInput =
+    document.getElementById("journalDate");
+
+const today =
+    new Date();
+
+const year =
+    today.getFullYear();
+
+const month =
+    String(today.getMonth()+1)
+    .padStart(2,"0");
+
+const day =
+    String(today.getDate())
+    .padStart(2,"0");
+
+dateInput.value =
+    `${year}-${month}-${day}`;
+
+
+/* =========================
+   SELECT FEELING
+========================= */
+
+let selectedFeeling = "";
+
+function selectFeeling(button){
+
+    document
+        .querySelectorAll(".feeling")
+        .forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+    button.classList.add("active");
+
+    selectedFeeling =
+        button.textContent.trim();
+}
+
+
+/* =========================
+   WORD COUNTER
+========================= */
+
+function updateCounter(){
+
+    const text =
+        document
+        .getElementById("thoughtText")
+        .value
+        .trim();
+
+    if(text === ""){
+
+        document
+        .getElementById("wordCount")
+        .textContent = "0";
+
+        return;
+    }
+
+    const words =
+        text.split(/\s+/).length;
+
+    document
+    .getElementById("wordCount")
+    .textContent = words;
+}
+
+
+/* =========================
+   SAVE ENTRY
+========================= */
+
+function saveEntry(){
+
+    const text =
+        document
+        .getElementById("thoughtText")
+        .value
+        .trim();
+
+    const date =
+        document
+        .getElementById("journalDate")
+        .value;
+
+
+    if(text === ""){
+
+        alert(
+            "Please write something before saving your journal."
+        );
+
+        return;
+    }
+
+
+    if(selectedFeeling === ""){
+
+        alert(
+            "Please select how you are feeling."
+        );
+
+        return;
+    }
+
+
+    const entry = {
+
+        date:date,
+
+        feeling:selectedFeeling,
+
+        text:text
+
+    };
+
+
+    let entries =
+        JSON.parse(
+            localStorage.getItem("journalEntries")
+        ) || [];
+
+
+    entries.unshift(entry);
+
+
+    localStorage.setItem(
+        "journalEntries",
+        JSON.stringify(entries)
+    );
+
+
+    document
+    .getElementById("thoughtText")
+    .value = "";
+
+
+    selectedFeeling = "";
+
+
+    document
+    .querySelectorAll(".feeling")
+    .forEach(btn =>
+        btn.classList.remove("active")
+    );
+
+
+    updateCounter();
+
+    displayEntries();
+
+
+    alert(
+        "✨ Your thoughts have been saved."
+    );
+}
+
+
+/* =========================
+   DISPLAY ENTRIES
+========================= */
+
+function displayEntries(){
+
+    const list =
+        document
+        .getElementById("entriesList");
+
+
+    let entries =
+        JSON.parse(
+            localStorage.getItem("journalEntries")
+        ) || [];
+
+
+    if(entries.length === 0){
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                🌌 Your saved thoughts will appear here.
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    list.innerHTML = "";
+
+
+    entries.forEach(
+        (entry,index) => {
+
+            const div =
+                document.createElement("div");
+
+            div.className = "entry";
+
+
+            div.innerHTML = `
+
+                <button
+                    class="delete"
+                    onclick="deleteEntry(${index})"
+                >
+                    🗑️ Delete
+                </button>
+
+                <div class="entry-date">
+                    📅 ${entry.date}
+                </div>
+
+                <div class="entry-feeling">
+                    ${entry.feeling}
+                </div>
+
+                <div class="entry-text">
+                    ${escapeHTML(entry.text)}
+                </div>
+
+            `;
+
+
+            list.appendChild(div);
+
+        }
+    );
+}
+
+
+/* =========================
+   DELETE ENTRY
+========================= */
+
+function deleteEntry(index){
+
+    let entries =
+        JSON.parse(
+            localStorage.getItem("journalEntries")
+        ) || [];
+
+
+    if(
+        confirm(
+            "Are you sure you want to delete this journal entry?"
+        )
+    ){
+
+        entries.splice(index,1);
+
+
+        localStorage.setItem(
+            "journalEntries",
+            JSON.stringify(entries)
+        );
+
+
+        displayEntries();
+    }
+}
+
+
+/* =========================
+   SECURITY
+========================= */
+
+function escapeHTML(text){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+
+/* =========================
+   LOAD SAVED JOURNAL
+========================= */
+
+displayEntries();
+
+</script>
+
+
+</body>
+</html>
+

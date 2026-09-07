@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mindfulness | Overthinking Helper</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0,255,255,.25), transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(80,140,255,.30), transparent 28%),
+        radial-gradient(circle at 50% 75%, rgba(0,255,220,.15), transparent 30%),
+        linear-gradient(135deg,#00121f,#003b52,#061c45,#020817);
+}
+
+
+/* =========================
+   GALAXY
+========================= */
+
+.galaxy{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    overflow:hidden;
+}
+
+.nebula{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+}
+
+.one{
+    width:400px;
+    height:400px;
+    background:#00eaff;
+    top:-120px;
+    left:-100px;
+}
+
+.two{
+    width:500px;
+    height:500px;
+    background:#315cff;
+    right:-180px;
+    top:25%;
+}
+
+.three{
+    width:450px;
+    height:450px;
+    background:#00ffd5;
+    bottom:-180px;
+    left:30%;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 12px white;
+    animation:twinkle 3s infinite alternate;
+}
+
+.star:nth-child(1){top:10%;left:8%;}
+.star:nth-child(2){top:20%;left:28%;animation-delay:1s;}
+.star:nth-child(3){top:8%;left:55%;animation-delay:2s;}
+.star:nth-child(4){top:30%;left:80%;animation-delay:.5s;}
+.star:nth-child(5){top:50%;left:12%;animation-delay:1.5s;}
+.star:nth-child(6){top:65%;left:40%;animation-delay:2s;}
+.star:nth-child(7){top:75%;left:85%;animation-delay:1s;}
+.star:nth-child(8){top:88%;left:25%;animation-delay:2.5s;}
+.star:nth-child(9){top:42%;left:92%;}
+.star:nth-child(10){top:15%;left:92%;animation-delay:1.5s;}
+.star:nth-child(11){top:80%;left:60%;animation-delay:2s;}
+.star:nth-child(12){top:35%;left:45%;}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.2;
+        transform:scale(.6);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.7);
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    padding:18px 6%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,15,30,.7);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.15);
+}
+
+.logo{
+
+    font-size:22px;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 30px #00eaff;
+}
+
+nav{
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+
+    color:white;
+    text-decoration:none;
+
+    font-size:14px;
+
+    transition:.3s;
+}
+
+nav a:hover{
+
+    color:#7fffff;
+
+    text-shadow:
+        0 0 12px #00eaff;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    text-align:center;
+
+    padding:75px 20px 35px;
+}
+
+.hero-icon{
+
+    font-size:65px;
+
+    margin-bottom:18px;
+
+    filter:
+        drop-shadow(0 0 20px #00eaff);
+}
+
+.hero h1{
+
+    font-size:
+        clamp(42px,7vw,75px);
+
+    margin-bottom:18px;
+
+    text-shadow:
+        0 0 20px rgba(0,240,255,.8),
+        0 0 50px rgba(0,150,255,.5);
+}
+
+.hero h1 span{
+
+    color:#8fffff;
+}
+
+.hero p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:#cceff4;
+
+    font-size:18px;
+
+    line-height:1.7;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+
+    width:90%;
+
+    max-width:1050px;
+
+    margin:20px auto 80px;
+}
+
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.card{
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.15),
+            rgba(255,255,255,.04)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.22);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.3);
+
+    text-align:center;
+}
+
+.card h2{
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 15px rgba(0,240,255,.5);
+}
+
+.card-description{
+
+    color:#bfecef;
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+}
+
+
+/* =========================
+   MINDFULNESS DISPLAY
+========================= */
+
+.mindfulness-area{
+
+    min-height:300px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:25px 0 35px;
+}
+
+.mindfulness-circle{
+
+    width:230px;
+
+    height:230px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.95),
+            rgba(118,255,255,.5),
+            rgba(0,180,255,.2)
+        );
+
+    border:
+        3px solid rgba(255,255,255,.7);
+
+    box-shadow:
+        0 0 35px #00eaff,
+        0 0 90px rgba(0,234,255,.55);
+
+    animation:
+        gentlePulse 4s ease-in-out infinite;
+}
+
+@keyframes gentlePulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+.circle-content{
+
+    text-align:center;
+
+    padding:20px;
+}
+
+#mindTitle{
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    text-shadow:
+        0 0 15px #00eaff;
+}
+
+#mindInstruction{
+
+    margin-top:12px;
+
+    font-size:14px;
+
+    color:#dfffff;
+
+    line-height:1.5;
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+.timer{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    color:#8fffff;
+
+    font-weight:bold;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.start-button,
+.reset-button{
+
+    border:none;
+
+    border-radius:40px;
+
+    padding:15px 30px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.start-button{
+
+    color:#00354a;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #76ffff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.5);
+}
+
+.reset-button{
+
+    color:white;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid rgba(255,255,255,.25);
+}
+
+.start-button:hover,
+.reset-button:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+}
+
+
+/* =========================
+   ACTIVITIES
+========================= */
+
+.activities{
+
+    margin-top:45px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:20px;
+}
+
+.activity{
+
+    padding:25px;
+
+    border-radius:22px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+}
+
+.activity:hover{
+
+    transform:translateY(-6px);
+
+    border-color:#7fffff;
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.15);
+}
+
+.activity-icon{
+
+    font-size:42px;
+
+    margin-bottom:12px;
+}
+
+.activity h3{
+
+    color:#8fffff;
+
+    margin-bottom:10px;
+}
+
+.activity p{
+
+    color:#c4e8ec;
+
+    line-height:1.6;
+
+    font-size:14px;
+
+    margin-bottom:15px;
+}
+
+.activity button{
+
+    border:none;
+
+    border-radius:30px;
+
+    padding:10px 18px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    color:#00354a;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #76ffff
+        );
+}
+
+
+/* =========================
+   GROUNDING
+========================= */
+
+.grounding{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        rgba(0,20,40,.4);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    text-align:center;
+}
+
+.grounding h2{
+
+    color:#8fffff;
+
+    margin-bottom:15px;
+}
+
+.grounding p{
+
+    color:#cceff4;
+
+    line-height:1.6;
+
+    margin-bottom:20px;
+}
+
+.grounding-list{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:12px;
+}
+
+.grounding-item{
+
+    padding:18px 10px;
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+}
+
+.grounding-item strong{
+
+    display:block;
+
+    font-size:25px;
+
+    color:#8fffff;
+
+    margin-bottom:8px;
+}
+
+.grounding-item span{
+
+    font-size:13px;
+
+    color:#d8f5f7;
+}
+
+
+/* =========================
+   GRATITUDE
+========================= */
+
+.gratitude{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.04)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    text-align:center;
+}
+
+.gratitude h2{
+
+    color:#8fffff;
+
+    margin-bottom:15px;
+}
+
+.gratitude p{
+
+    color:#cceff4;
+
+    margin-bottom:20px;
+}
+
+.gratitude textarea{
+
+    width:100%;
+
+    min-height:120px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    resize:vertical;
+
+    outline:none;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:
+        rgba(0,10,25,.5);
+
+    color:white;
+
+    font-size:16px;
+}
+
+.gratitude textarea:focus{
+
+    border-color:#7fffff;
+
+    box-shadow:
+        0 0 20px rgba(0,240,255,.15);
+}
+
+.gratitude textarea::placeholder{
+
+    color:#8dbbc2;
+}
+
+.gratitude button{
+
+    margin-top:15px;
+
+    padding:13px 25px;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    color:#00354a;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #76ffff
+        );
+}
+
+
+/* =========================
+   TIPS
+========================= */
+
+.tips{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        rgba(0,20,40,.4);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+}
+
+.tips h2{
+
+    color:#8fffff;
+
+    margin-bottom:18px;
+}
+
+.tips ul{
+
+    text-align:left;
+
+    max-width:700px;
+
+    margin:auto;
+}
+
+.tips li{
+
+    margin:12px 0;
+
+    color:#d8f5f7;
+
+    line-height:1.6;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+        rgba(0,8,20,.75);
+
+    border-top:
+        1px solid rgba(255,255,255,.12);
+}
+
+footer h3{
+
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 15px #00eaff;
+}
+
+footer p{
+
+    color:#a9dfe5;
+
+    font-size:14px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    nav{
+
+        justify-content:center;
+
+        gap:10px;
+    }
+
+    .hero{
+
+        padding-top:55px;
+    }
+
+    .hero p{
+
+        font-size:16px;
+    }
+
+    .card{
+
+        padding:22px;
+    }
+
+    .mindfulness-circle{
+
+        width:190px;
+
+        height:190px;
+    }
+
+    .activities{
+
+        grid-template-columns:1fr;
+    }
+
+    .grounding-list{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     GALAXY
+========================= -->
+
+<div class="galaxy">
+
+    <div class="nebula one"></div>
+
+    <div class="nebula two"></div>
+
+    <div class="nebula three"></div>
+
+</div>
+
+
+<!-- =========================
+     STARS
+========================= -->
+
+<div class="stars">
+
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+
+    <div class="logo">
+        🧠 Overthinking Helper
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            🏠 Home
+        </a>
+
+        <a href="journal.html">
+            📝 Journal
+        </a>
+
+        <a href="breathing.html">
+            🫁 Breathing
+        </a>
+
+        <a href="mindfulness.html">
+            🧘 Mindfulness
+        </a>
+
+        <a href="mood.html">
+            😊 Mood
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-icon">
+        🧘
+    </div>
+
+    <h1>
+        Mindfulness <span>Space</span>
+    </h1>
+
+    <p>
+        Slow down, notice the present moment,
+        and give your mind a peaceful break from overthinking.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     MAIN MINDFULNESS
+========================= -->
+
+<div class="container">
+
+
+<div class="card">
+
+    <h2>
+        🌌 Mindful Moment
+    </h2>
+
+    <p class="card-description">
+        Focus on the present moment. Let thoughts come and go
+        without fighting them. You are here, right now.
+    </p>
+
+
+    <div class="mindfulness-area">
+
+        <div class="mindfulness-circle">
+
+            <div class="circle-content">
+
+                <div id="mindTitle">
+                    Ready?
+                </div>
+
+                <div id="mindInstruction">
+                    Press Start to begin
+                </div>
+
+                <div class="timer" id="timer">
+                    02:00
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTROLS -->
+
+    <div class="controls">
+
+        <button
+            class="start-button"
+            id="startButton"
+            onclick="startMindfulness()"
+        >
+            ▶ Start Mindfulness
+        </button>
+
+        <button
+            class="reset-button"
+            onclick="resetMindfulness()"
+        >
+            ↻ Reset
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     ACTIVITIES
+========================= -->
+
+<div class="activities">
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            👀
+        </div>
+
+        <h3>
+            Mindful Observation
+        </h3>
+
+        <p>
+            Look around you and notice the details of
+            your surroundings. Pay attention to colors,
+            shapes, sounds and textures.
+        </p>
+
+        <button onclick="startActivity('Observe')">
+            Start Activity
+        </button>
+
+    </div>
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            💭
+        </div>
+
+        <h3>
+            Thought Awareness
+        </h3>
+
+        <p>
+            Notice your thoughts without judging them.
+            Imagine each thought passing like a cloud
+            across the sky.
+        </p>
+
+        <button onclick="startActivity('Thought Awareness')">
+            Start Activity
+        </button>
+
+    </div>
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            ❤️
+        </div>
+
+        <h3>
+            Gratitude Moment
+        </h3>
+
+        <p>
+            Think of something positive in your life.
+            It can be something small, such as a person,
+            place or peaceful moment.
+        </p>
+
+        <button onclick="scrollToGratitude()">
+            Write Gratitude
+        </button>
+
+    </div>
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            🌊
+        </div>
+
+        <h3>
+            Present Moment
+        </h3>
+
+        <p>
+            Bring your attention to what you can see,
+            hear and feel right now. You don't need
+            to change anything.
+        </p>
+
+        <button onclick="startActivity('Present Moment')">
+            Begin
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     5-4-3-2-1 GROUNDING
+========================= -->
+
+<div class="grounding">
+
+    <h2>
+        🌍 5-4-3-2-1 Grounding
+    </h2>
+
+    <p>
+        Use your senses to bring your attention back
+        to the present moment.
+    </p>
+
+
+    <div class="grounding-list">
+
+        <div class="grounding-item">
+
+            <strong>5</strong>
+
+            <span>
+                Things you can see 👀
+            </span>
+
+        </div>
+
+
+        <div class="grounding-item">
+
+            <strong>4</strong>
+
+            <span>
+                Things you can touch ✋
+            </span>
+
+        </div>
+
+
+        <div class="grounding-item">
+
+            <strong>3</strong>
+
+            <span>
+                Things you can hear 👂
+            </span>
+
+        </div>
+
+
+        <div class="grounding-item">
+
+            <strong>2</strong>
+
+            <span>
+                Things you can smell 👃
+            </span>
+
+        </div>
+
+
+        <div class="grounding-item">
+
+            <strong>1</strong>
+
+            <span>
+                Thing you can taste 👅
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     GRATITUDE
+========================= -->
+
+<div class="gratitude" id="gratitude">
+
+    <h2>
+        ❤️ Gratitude Journal
+    </h2>
+
+    <p>
+        Write one thing you are grateful for today.
+    </p>
+
+    <textarea
+        id="gratitudeText"
+        placeholder="Today I am grateful for..."
+    ></textarea>
+ 
+    <br>
+
+    <button onclick="saveGratitude()">
+        💾 Save Gratitude
+    </button>
+
+</div>
+
+
+<!-- =========================
+     TIPS
+========================= -->
+
+<div class="tips">
+
+    <h2>
+        ✨ Mindfulness Tips
+    </h2>
+
+    <ul>
+
+        <li>
+            🌌 Focus on the present moment instead of the past or future.
+        </li>
+
+        <li>
+            🧠 Notice your thoughts without judging yourself.
+        </li>
+
+        <li>
+            👀 Pay attention to your surroundings and senses.
+        </li>
+
+        <li>
+            💙 If your mind wanders, gently bring your attention back.
+        </li>
+
+        <li>
+            🧘 Practice for a few minutes whenever you need a mental break.
+        </li>
+
+    </ul>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>
+        🧠 Overthinking Helper
+    </h3>
+
+    <p>
+        A peaceful digital space for your thoughts,
+        emotions and wellbeing.
+    </p>
+
+    <p style="margin-top:10px;">
+
+        © 2026 Overthinking Helper
+      
+
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   MINDFULNESS TIMER
+========================= */
+
+let mindfulnessRunning = false;
+
+let mindfulnessTimer = null;
+
+let remainingSeconds = 120;
+
+
+/* =========================
+   START MINDFULNESS
+========================= */
+
+function startMindfulness(){
+
+    if(mindfulnessRunning){
+        return;
+    }
+
+    mindfulnessRunning = true;
+
+    document
+        .getElementById("startButton")
+        .textContent =
+        "🧘 Practicing...";
+
+    document
+        .getElementById("mindTitle")
+        .textContent =
+        "Be Present";
+
+    document
+        .getElementById("mindInstruction")
+        .textContent =
+        "Notice your surroundings and let your thoughts pass.";
+
+    mindfulnessTimer =
+        setInterval(function(){
+
+            remainingSeconds--;
+
+            updateTimer();
+
+
+            if(remainingSeconds <= 0){
+
+                clearInterval(
+                    mindfulnessTimer
+                );
+
+                mindfulnessRunning = false;
+
+                document
+                    .getElementById("mindTitle")
+                    .textContent =
+                    "✨ Well Done!";
+
+                document
+                    .getElementById("mindInstruction")
+                    .textContent =
+                    "You completed your mindful moment.";
+
+                document
+                    .getElementById("startButton")
+                    .textContent =
+                    "▶ Start Again";
+
+            }
+
+        },1000);
+
+}
+
+
+/* =========================
+   UPDATE TIMER
+========================= */
+
+function updateTimer(){
+
+    const minutes =
+        Math.floor(
+            remainingSeconds / 60
+        );
+
+    const seconds =
+        remainingSeconds % 60;
+
+    document
+        .getElementById("timer")
+        .textContent =
+        String(minutes).padStart(2,"0")
+        + ":"
+        + String(seconds).padStart(2,"0");
+
+}
+
+
+/* =========================
+   RESET MINDFULNESS
+========================= */
+
+function resetMindfulness(){
+
+    clearInterval(
+        mindfulnessTimer
+    );
+
+    mindfulnessRunning = false;
+
+    remainingSeconds = 120;
+
+
+    document
+        .getElementById("mindTitle")
+        .textContent =
+        "Ready?";
+
+
+    document
+        .getElementById("mindInstruction")
+        .textContent =
+        "Press Start to begin";
+
+
+    document
+        .getElementById("startButton")
+        .textContent =
+        "▶ Start Mindfulness";
+
+
+    updateTimer();
+
+}
+
+
+/* =========================
+   ACTIVITY MESSAGE
+========================= */
+
+function startActivity(activity){
+
+    alert(
+        "🧘 " +
+        activity +
+        " activity started.\n\n" +
+        "Take a slow moment and focus your attention on the present."
+    );
+
+}
+
+
+/* =========================
+   GRATITUDE SCROLL
+========================= */
+
+function scrollToGratitude(){
+
+    document
+        .getElementById("gratitude")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+/* =========================
+   SAVE GRATITUDE
+========================= */
+
+function saveGratitude(){
+
+    const text =
+        document
+        .getElementById("gratitudeText")
+        .value
+        .trim();
+
+
+    if(text === ""){
+
+        alert(
+            "Please write something you are grateful for."
+        );
+
+        return;
+    }
+
+
+    localStorage.setItem(
+        "mindfulnessGratitude",
+        text
+    );
+
+
+    alert(
+        "❤️ Your gratitude has been saved."
+    );
+
+}
+
+
+/* =========================
+   LOAD GRATITUDE
+========================= */
+
+const savedGratitude =
+    localStorage.getItem(
+        "mindfulnessGratitude"
+    );
+
+if(savedGratitude){
+
+    document
+        .getElementById("gratitudeText")
+        .value =
+        savedGratitude;
+
+}
+
+
+/* =========================
+   INITIAL TIMER
+========================= */
+
+updateTimer();
+
+</script>
+
+
+</body>
+</html>
+

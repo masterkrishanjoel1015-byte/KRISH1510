@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Breathing Exercise | Overthinking Helper</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0,255,255,.25), transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(80,140,255,.30), transparent 28%),
+        radial-gradient(circle at 50% 75%, rgba(0,255,220,.15), transparent 30%),
+        linear-gradient(135deg,#00121f,#003b52,#061c45,#020817);
+}
+
+
+/* =========================
+   GALAXY
+========================= */
+
+.galaxy{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    overflow:hidden;
+}
+
+.nebula{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+}
+
+.one{
+    width:400px;
+    height:400px;
+    background:#00eaff;
+    top:-120px;
+    left:-100px;
+}
+
+.two{
+    width:500px;
+    height:500px;
+    background:#315cff;
+    right:-180px;
+    top:25%;
+}
+
+.three{
+    width:450px;
+    height:450px;
+    background:#00ffd5;
+    bottom:-180px;
+    left:30%;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 12px white;
+    animation:twinkle 3s infinite alternate;
+}
+
+.star:nth-child(1){top:10%;left:8%;}
+.star:nth-child(2){top:20%;left:28%;animation-delay:1s;}
+.star:nth-child(3){top:8%;left:55%;animation-delay:2s;}
+.star:nth-child(4){top:30%;left:80%;animation-delay:.5s;}
+.star:nth-child(5){top:50%;left:12%;animation-delay:1.5s;}
+.star:nth-child(6){top:65%;left:40%;animation-delay:2s;}
+.star:nth-child(7){top:75%;left:85%;animation-delay:1s;}
+.star:nth-child(8){top:88%;left:25%;animation-delay:2.5s;}
+.star:nth-child(9){top:42%;left:92%;}
+.star:nth-child(10){top:15%;left:92%;animation-delay:1.5s;}
+.star:nth-child(11){top:80%;left:60%;animation-delay:2s;}
+.star:nth-child(12){top:35%;left:45%;}
+
+@keyframes twinkle{
+    from{
+        opacity:.2;
+        transform:scale(.6);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.7);
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    padding:18px 6%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,15,30,.7);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.15);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 30px #00eaff;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#7fffff;
+
+    text-shadow:
+        0 0 12px #00eaff;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    text-align:center;
+    padding:75px 20px 35px;
+}
+
+.hero-icon{
+    font-size:65px;
+    margin-bottom:18px;
+
+    filter:
+        drop-shadow(0 0 20px #00eaff);
+}
+
+.hero h1{
+    font-size:
+        clamp(42px,7vw,75px);
+
+    margin-bottom:18px;
+
+    text-shadow:
+        0 0 20px rgba(0,240,255,.8),
+        0 0 50px rgba(0,150,255,.5);
+}
+
+.hero h1 span{
+    color:#8fffff;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+
+    color:#cceff4;
+
+    font-size:18px;
+    line-height:1.7;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+    width:90%;
+    max-width:1050px;
+    margin:20px auto 80px;
+}
+
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.card{
+    padding:35px;
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.15),
+            rgba(255,255,255,.04)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.22);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.3);
+
+    text-align:center;
+}
+
+
+/* =========================
+   EXERCISE TITLE
+========================= */
+
+.card h2{
+    font-size:30px;
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 15px rgba(0,240,255,.5);
+}
+
+.card-description{
+    color:#bfecef;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+
+/* =========================
+   BREATHING CIRCLE
+========================= */
+
+.breathing-area{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:25px 0 35px;
+
+    min-height:330px;
+}
+
+.breath-circle{
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.9),
+            rgba(118,255,255,.45),
+            rgba(0,180,255,.2)
+        );
+
+    border:
+        3px solid rgba(255,255,255,.7);
+
+    box-shadow:
+        0 0 30px #00eaff,
+        0 0 70px rgba(0,234,255,.6);
+
+    transform:scale(1);
+
+    transition:
+        transform 4s ease-in-out,
+        box-shadow 4s ease-in-out;
+}
+
+.breath-circle.inhale{
+
+    transform:scale(1.45);
+
+    box-shadow:
+        0 0 50px #00eaff,
+        0 0 110px rgba(0,234,255,.8);
+}
+
+.breath-circle.exhale{
+
+    transform:scale(1);
+
+    box-shadow:
+        0 0 25px #00eaff,
+        0 0 60px rgba(0,234,255,.5);
+}
+
+.circle-content{
+    text-align:center;
+}
+
+#instruction{
+    font-size:27px;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 15px #00eaff;
+}
+
+#timer{
+    margin-top:10px;
+    font-size:18px;
+    color:#dfffff;
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.start-button,
+.reset-button{
+
+    border:none;
+    border-radius:40px;
+
+    padding:15px 32px;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.start-button{
+
+    color:#00354a;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #76ffff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.5);
+}
+
+.reset-button{
+
+    color:white;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid rgba(255,255,255,.25);
+}
+
+.start-button:hover,
+.reset-button:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+}
+
+
+/* =========================
+   TECHNIQUE CARDS
+========================= */
+
+.techniques{
+
+    margin-top:45px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+}
+
+.technique{
+
+    padding:25px;
+
+    border-radius:22px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+}
+
+.technique:hover{
+
+    transform:translateY(-6px);
+
+    border-color:#7fffff;
+
+    box-shadow:
+        0 0 25px rgba(0,240,255,.15);
+}
+
+.technique-icon{
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.technique h3{
+    color:#8fffff;
+    margin-bottom:10px;
+}
+
+.technique p{
+    color:#c4e8ec;
+    line-height:1.6;
+    font-size:14px;
+}
+
+
+/* =========================
+   TIPS
+========================= */
+
+.tips{
+
+    margin-top:45px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        rgba(0,20,40,.4);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+}
+
+.tips h2{
+    color:#8fffff;
+    margin-bottom:18px;
+}
+
+.tips ul{
+    text-align:left;
+    max-width:700px;
+    margin:auto;
+}
+
+.tips li{
+    margin:12px 0;
+    color:#d8f5f7;
+    line-height:1.6;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+        rgba(0,8,20,.75);
+
+    border-top:
+        1px solid rgba(255,255,255,.12);
+}
+
+footer h3{
+
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 15px #00eaff;
+}
+
+footer p{
+
+    color:#a9dfe5;
+
+    font-size:14px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        justify-content:center;
+        gap:10px;
+    }
+
+    .hero{
+        padding-top:55px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .card{
+        padding:22px;
+    }
+
+    .breath-circle{
+        width:190px;
+        height:190px;
+    }
+
+    .techniques{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     GALAXY BACKGROUND
+========================= -->
+
+<div class="galaxy">
+
+    <div class="nebula one"></div>
+    <div class="nebula two"></div>
+    <div class="nebula three"></div>
+
+</div>
+
+
+<!-- =========================
+     STARS
+========================= -->
+
+<div class="stars">
+
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+
+    <div class="logo">
+        🧠 Overthinking Helper
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            🏠 Home
+        </a>
+
+        <a href="journal.html">
+            📝 Journal
+        </a>
+
+        <a href="breathing.html">
+            🫁 Breathing
+        </a>
+
+        <a href="mindfulness.html">
+            🧘 Mindfulness
+        </a>
+
+        <a href="mood.html">
+            😊 Mood
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-icon">
+        🫁
+    </div>
+
+    <h1>
+        Breathing <span>Exercise</span>
+    </h1>
+
+    <p>
+        Slow down your breathing, relax your body,
+        and give your busy mind a peaceful moment.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="container">
+
+
+<div class="card">
+
+    <h2>
+        🌌 Calm Your Mind
+    </h2>
+
+    <p class="card-description">
+        Follow the glowing circle. Breathe in as it grows
+        and breathe out as it becomes smaller.
+    </p>
+
+
+    <!-- =========================
+         BREATHING ANIMATION
+    ========================= -->
+
+    <div class="breathing-area">
+
+        <div
+            class="breath-circle"
+            id="breathCircle"
+        >
+
+            <div class="circle-content">
+
+                <div id="instruction">
+                    Ready?
+                </div>
+
+                <div id="timer">
+                    Press Start
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         BUTTONS
+    ========================= -->
+
+    <div class="controls">
+
+        <button
+            class="start-button"
+            id="startButton"
+            onclick="startBreathing()"
+        >
+            ▶ Start Breathing
+        </button>
+
+        <button
+            class="reset-button"
+            onclick="resetBreathing()"
+        >
+            ↻ Reset
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     TECHNIQUES
+========================= -->
+
+<div class="techniques">
+
+
+    <div class="technique">
+
+        <div class="technique-icon">
+            🌬️
+        </div>
+
+        <h3>
+            4-4 Breathing
+        </h3>
+
+        <p>
+            Breathe in for 4 seconds and breathe out
+            for 4 seconds. A simple technique for
+            calming your mind.
+        </p>
+
+    </div>
+
+
+    <div class="technique">
+
+        <div class="technique-icon">
+            🌊
+        </div>
+
+        <h3>
+            Slow Breathing
+        </h3>
+
+        <p>
+            Take slow, comfortable breaths and focus
+            your attention on the movement of your breath.
+        </p>
+
+    </div>
+
+
+    <div class="technique">
+
+        <div class="technique-icon">
+            🌌
+        </div>
+
+        <h3>
+            Mindful Breathing
+        </h3>
+
+        <p>
+            Notice each breath without judging your
+            thoughts. Let your mind become quieter.
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     TIPS
+========================= -->
+
+<div class="tips">
+
+    <h2>
+        ✨ Breathing Tips
+    </h2>
+
+    <ul>
+
+        <li>
+            🪑 Sit comfortably and relax your shoulders.
+        </li>
+
+        <li>
+            👃 Breathe slowly and comfortably.
+        </li>
+
+        <li>
+            🧠 Focus on the movement of the circle.
+        </li>
+
+        <li>
+            🌌 If your mind wanders, gently return your
+            attention to your breathing.
+        </li>
+
+        <li>
+            💙 Stop if you feel uncomfortable or dizzy.
+        </li>
+
+    </ul>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>
+        🧠 Overthinking Helper
+    </h3>
+
+    <p>
+        A peaceful digital space for your thoughts,
+        emotions and wellbeing.
+    </p>
+
+    <p style="margin-top:10px;">
+
+        © 2026 Overthinking Helper
+        
+
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   BREATHING VARIABLES
+========================= */
+
+let breathingRunning = false;
+
+let phaseTimer = null;
+
+let phaseIndex = 0;
+
+
+/* =========================
+   BREATHING PHASES
+========================= */
+
+const phases = [
+
+    {
+        name:"Breathe In",
+        duration:4,
+        className:"inhale"
+    },
+
+    {
+        name:"Breathe Out",
+        duration:4,
+        className:"exhale"
+    }
+
+];
+
+
+/* =========================
+   START BREATHING
+========================= */
+
+function startBreathing(){
+
+    if(breathingRunning){
+        return;
+    }
+
+    breathingRunning = true;
+
+    document
+        .getElementById("startButton")
+        .textContent = "⏸ Breathing...";
+
+    runPhase();
+
+}
+
+
+/* =========================
+   RUN PHASE
+========================= */
+
+function runPhase(){
+
+    if(!breathingRunning){
+        return;
+    }
+
+    const phase =
+        phases[phaseIndex];
+
+    const circle =
+        document.getElementById("breathCircle");
+
+    const instruction =
+        document.getElementById("instruction");
+
+    const timer =
+        document.getElementById("timer");
+
+
+    instruction.textContent =
+        phase.name;
+
+    circle.classList.remove(
+        "inhale",
+        "exhale"
+    );
+
+    void circle.offsetWidth;
+
+    circle.classList.add(
+        phase.className
+    );
+
+
+    let remaining =
+        phase.duration;
+
+    timer.textContent =
+        remaining + " seconds";
+
+
+    clearInterval(phaseTimer);
+
+
+    phaseTimer =
+        setInterval(function(){
+
+            remaining--;
+
+            timer.textContent =
+                remaining + " seconds";
+
+
+            if(remaining <= 0){
+
+                clearInterval(
+                    phaseTimer
+                );
+
+                phaseIndex =
+                    (phaseIndex + 1)
+                    % phases.length;
+
+                runPhase();
+
+            }
+
+        },1000);
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+function resetBreathing(){
+
+    breathingRunning = false;
+
+    clearInterval(
+        phaseTimer
+    );
+
+    phaseIndex = 0;
+
+
+    const circle =
+        document.getElementById(
+            "breathCircle"
+        );
+
+    circle.classList.remove(
+        "inhale",
+        "exhale"
+    );
+
+
+    document
+        .getElementById("instruction")
+        .textContent = "Ready?";
+
+
+    document
+        .getElementById("timer")
+        .textContent =
+            "Press Start";
+
+
+    document
+        .getElementById("startButton")
+        .textContent =
+            "▶ Start Breathing";
+
+}
+
+</script>
+
+
+</body>
+</html>
+
