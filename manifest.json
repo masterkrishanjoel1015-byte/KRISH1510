@@ -1,9 +1,9 @@
 
 {
   "id": "./",
-  "name": "KRISH1510 Mood Tracker",
+  "name": "overthinking",
   "short_name": "Mood Tracker",
-  "description": "Your personal Mood Tracker.",
+  "description": "Your personal overthinking helper.",
   "start_url": "./mood.html",
   "scope": "./",
   "display": "standalone",
